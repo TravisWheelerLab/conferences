@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "note": "Fields: name, url, location, start/end are ISO dates used for sorting and pruning; dates_display is the human-readable range. paper_deadline and poster_deadline are free text (a date, 'TBD', or 'passed').",
   "conferences": [
     {
@@ -20,7 +20,7 @@
       "end": "2026-12-04",
       "dates_display": "December 2 - 4, 2026",
       "paper_deadline": "N/A",
-      "poster_deadline": "October 5, 2026 (abstracts)"
+      "poster_deadline": "October 5, 2026 (abstracts, passed)"
     },
     {
       "name": "NeurIPS 2026",
@@ -30,7 +30,7 @@
       "end": "2026-12-12",
       "dates_display": "December 6 - 12, 2026",
       "paper_deadline": "May 6, 2026 (passed)",
-      "poster_deadline": "October 23, 2026 (camera-ready, accepted papers)"
+      "poster_deadline": "October 23, 2026 (camera-ready, accepted papers, passed)"
     },
     {
       "name": "PSB 2027",
@@ -50,7 +50,7 @@
       "end": "2027-01-12",
       "dates_display": "January 8 - 12, 2027",
       "paper_deadline": "TBD",
-      "poster_deadline": "November 6, 2026"
+      "poster_deadline": "November 6, 2026 (passed)"
     },
     {
       "name": "BPS 2027 (Biophysical Society)",
@@ -59,7 +59,7 @@
       "start": "2027-02-20",
       "end": "2027-02-24",
       "dates_display": "February 20 - 24, 2027",
-      "paper_deadline": "October 1, 2026 (early abstract)",
+      "paper_deadline": "October 1, 2026 (early abstract, passed)",
       "poster_deadline": "January 5, 2027 (late abstract)"
     },
     {
@@ -79,7 +79,7 @@
       "start": "2027-03-11",
       "end": "2027-03-16",
       "dates_display": "March 11 - 16, 2027",
-      "paper_deadline": "October 18, 2026 (abstracts)",
+      "paper_deadline": "October 18, 2026 (abstracts, passed)",
       "poster_deadline": "N/A"
     },
     {
@@ -89,7 +89,7 @@
       "start": "2027-03-15",
       "end": "2027-03-18",
       "dates_display": "March 15 - 18, 2027",
-      "paper_deadline": "November 17, 2026 (short talk abstracts)",
+      "paper_deadline": "November 17, 2026 (short talk abstracts, passed)",
       "poster_deadline": "February 22, 2027 (poster abstracts)"
     },
     {
