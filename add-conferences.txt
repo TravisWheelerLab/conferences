@@ -18,3 +18,4 @@
 #   at https://claude.ai/code/routines and click "Run now" after adding lines.
 
 # --- add URLs below this line ---
+https://compbioasia.net/  June 6-19
