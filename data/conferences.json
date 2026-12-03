@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-03",
   "note": "Fields: name, url, location, start/end are ISO dates used for sorting and pruning; dates_display is the human-readable range. paper_deadline and poster_deadline are free text (a date, 'TBD', or 'passed').",
   "conferences": [
     {
@@ -134,7 +134,7 @@
     },
     {
       "name": "CompBioAsia 2027",
-      "url": "",
+      "url": "https://compbioasia.net/",
       "location": "VinUni campus, Hanoi, Vietnam",
       "start": "2027-06-06",
       "end": "2027-06-19",
