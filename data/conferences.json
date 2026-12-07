@@ -159,8 +159,28 @@
       "start": "2027-07-21",
       "end": "2027-07-23",
       "dates_display": "July 21 - 23, 2027",
-      "paper_deadline": "TBD",
+      "paper_deadline": "February 12, 2027 (abstract registration February 5, 2027)",
       "poster_deadline": "N/A"
+    },
+    {
+      "name": "ICML 2027",
+      "url": "https://icml.cc/Conferences/2027",
+      "location": "Rio de Janeiro, Brazil",
+      "start": "2027-07-31",
+      "end": "2027-08-06",
+      "dates_display": "July 31 – August 6, 2027",
+      "paper_deadline": "January 22, 2027 (abstract registration January 14, 2027)",
+      "poster_deadline": "N/A"
+    },
+    {
+      "name": "ASHG 2027 Annual Meeting",
+      "url": "https://www.ashg.org/meetings/",
+      "location": "Nashville, TN, USA",
+      "start": "2027-10-26",
+      "end": "2027-10-30",
+      "dates_display": "October 26–30, 2027",
+      "paper_deadline": "TBD",
+      "poster_deadline": "TBD"
     }
   ]
 }
