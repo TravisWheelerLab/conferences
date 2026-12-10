@@ -14,4 +14,3 @@
 
 # --- add edit requests below this line ---
 
-PAG 34 (Plant & Animal Genome) — remove Travis at possible attendee
