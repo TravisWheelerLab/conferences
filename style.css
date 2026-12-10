@@ -91,6 +91,15 @@ td a:hover { text-decoration: underline; }
   font-size: .8rem;
   white-space: nowrap;
 }
+.chip-x {
+  background: none; border: none; cursor: pointer;
+  color: var(--muted); font-size: .7rem; line-height: 1;
+  padding: 0 0 0 .3rem; opacity: .45;
+}
+.chip-x:hover { opacity: 1; color: #b42318; }
+.chip.confirming button {
+  font-size: .75rem; padding: 0 .35rem; margin-left: .25rem; cursor: pointer;
+}
 .add-btn {
   background: none;
   border: 1px dashed var(--border);

@@ -121,34 +121,93 @@ function attendeesFor(map, confName) {
   return [];
 }
 
-function chip(name) {
-  return el("span", { text: name, className: "chip" });
+// Returns the key in the attendee map that matches confName (case-insensitive),
+// or undefined.
+function attendeeKey(map, confName) {
+  const want = confName.trim().toLowerCase();
+  return Object.keys(map).find((k) => k.trim().toLowerCase() === want);
 }
 
 // Builds the "Attending" cell: existing names as chips plus a "+ Add" control
-// that reveals an inline form and commits the new name on save.
+// that reveals an inline form and commits the new name on save. Each chip has
+// a ✕ that removes that person after an inline confirm.
 function attendeesCell(conf, attendeeMap) {
   const td = el("td");
   const wrap = el("div", { className: "attendees" });
   td.appendChild(wrap);
 
-  for (const name of attendeesFor(attendeeMap, conf.name)) {
-    wrap.appendChild(chip(name));
-  }
-
   const addBtn = el("button", { text: "+ Add", className: "add-btn" });
   addBtn.type = "button";
-  wrap.appendChild(addBtn);
 
   const status = el("div", { className: "row-status" });
   status.hidden = true;
-  td.appendChild(status);
 
   function showStatus(msg, isErr) {
     status.textContent = msg;
     status.classList.toggle("err", !!isErr);
     status.hidden = false;
   }
+
+  // Drops a name from the in-memory map and updates the row's filter class.
+  function forgetLocally(person) {
+    const key = attendeeKey(attendeeMap, conf.name);
+    if (key) {
+      const lower = person.trim().toLowerCase();
+      attendeeMap[key] = attendeeMap[key].filter((n) => n.trim().toLowerCase() !== lower);
+    }
+    const left = key ? attendeeMap[key].length : 0;
+    td.closest("tr").classList.toggle("has-attendees", left > 0);
+    applyAttendingFilter();
+  }
+
+  function chip(person) {
+    const c = el("span", { className: "chip" });
+    const label = el("span", { text: person });
+    const x = el("button", { text: "✕", className: "chip-x" });
+    x.type = "button";
+    x.title = `Remove ${person}`;
+    x.setAttribute("aria-label", `Remove ${person}`);
+    c.append(label, x);
+
+    x.addEventListener("click", () => {
+      c.textContent = "";
+      c.classList.add("confirming");
+      const yes = el("button", { text: "Yes", className: "btn-quiet" });
+      const no = el("button", { text: "No", className: "btn-quiet" });
+      yes.type = no.type = "button";
+      c.append(document.createTextNode(`Remove ${person}?`), yes, no);
+
+      no.addEventListener("click", () => c.replaceWith(chip(person)));
+      yes.addEventListener("click", async () => {
+        yes.disabled = no.disabled = true;
+        showStatus("Removing…", false);
+        try {
+          await ensureToken();
+          await commitRemoveAttendee(conf.name, person);
+          c.remove();
+          forgetLocally(person);
+          showStatus(`Removed ${person} — live within ~1 min.`, false);
+        } catch (err) {
+          if (err.alreadyGone) {
+            c.remove();
+            forgetLocally(person);
+            showStatus(`${person} was already removed.`, false);
+            return;
+          }
+          console.error(err);
+          showStatus(err.message || "Could not remove.", true);
+          c.replaceWith(chip(person));
+        }
+      });
+    });
+    return c;
+  }
+
+  for (const name of attendeesFor(attendeeMap, conf.name)) {
+    wrap.appendChild(chip(name));
+  }
+  wrap.appendChild(addBtn);
+  td.appendChild(status);
 
   addBtn.addEventListener("click", () => {
     addBtn.hidden = true;
@@ -185,10 +244,7 @@ function attendeesCell(conf, attendeeMap) {
         await ensureToken();
         const added = await commitAttendee(conf.name, people);
         for (const person of added) wrap.insertBefore(chip(person), addBtn);
-        const existingKey = Object.keys(attendeeMap).find(
-          (k) => k.trim().toLowerCase() === conf.name.trim().toLowerCase()
-        );
-        const key = existingKey || conf.name;
+        const key = attendeeKey(attendeeMap, conf.name) || conf.name;
         attendeeMap[key] = (attendeeMap[key] || []).concat(added);
         td.closest("tr").classList.add("has-attendees");
         applyAttendingFilter();
@@ -412,6 +468,38 @@ function commitAttendee(confName, people) {
     },
     `Add ${cleaned.join(", ")} to ${confName}`
   ).then(() => added.slice());
+}
+
+// Removes one person from a conference's attendee list (case-insensitive match)
+// and drops the conference's key once its list is empty. Rejects with
+// err.alreadyGone = true if the name is no longer in the file.
+function commitRemoveAttendee(confName, person) {
+  const lower = person.trim().toLowerCase();
+  return commitFile(
+    ATTENDEES_PATH,
+    (raw) => {
+      let doc;
+      try {
+        doc = JSON.parse(raw);
+      } catch {
+        doc = {};
+      }
+      const map = doc.attendees && typeof doc.attendees === "object" ? doc.attendees : {};
+      const key = attendeeKey(map, confName);
+      const list = key && Array.isArray(map[key]) ? map[key] : [];
+      const kept = list.filter((n) => n.trim().toLowerCase() !== lower);
+      if (kept.length === list.length) {
+        const err = new Error(`${person} is not listed for this conference.`);
+        err.alreadyGone = true;
+        throw err;
+      }
+      if (kept.length) map[key] = kept;
+      else delete map[key];
+      doc.attendees = map;
+      return JSON.stringify(doc, null, 2) + "\n";
+    },
+    `Remove ${person} from ${confName}`
+  );
 }
 
 function hideConference(conf) {
