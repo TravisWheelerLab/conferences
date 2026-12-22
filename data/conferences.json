@@ -173,12 +173,72 @@
       "poster_deadline": "N/A"
     },
     {
+      "name": "ACM-BCB 2027",
+      "url": "https://acm-bcb.org/",
+      "location": "UMass Boston, Boston, Massachusetts, USA",
+      "start": "2027-08-10",
+      "end": "2027-08-13",
+      "dates_display": "August 10 - 13, 2027",
+      "paper_deadline": "March 26, 2027 (abstract preregistration March 19)",
+      "poster_deadline": "N/A"
+    },
+    {
+      "name": "KR 2027",
+      "url": "https://kr.org/KR2027/",
+      "location": "Buenos Aires, Argentina",
+      "start": "2027-09-21",
+      "end": "2027-09-24",
+      "dates_display": "September 21 - 24, 2027",
+      "paper_deadline": "TBD",
+      "poster_deadline": "TBD"
+    },
+    {
+      "name": "APBJC 2027 (Asia & Pacific Bioinformatics Joint Congress)",
+      "url": "https://www.apbjc.asia/",
+      "location": "SUNTEC Singapore, Singapore",
+      "start": "2027-09-28",
+      "end": "2027-10-01",
+      "dates_display": "September 28 - October 1, 2027",
+      "paper_deadline": "April 22, 2027",
+      "poster_deadline": "June 4, 2027 (short talk / poster abstracts; late abstracts to August 9)"
+    },
+    {
       "name": "ASHG 2027 Annual Meeting",
       "url": "https://www.ashg.org/meetings/",
       "location": "Nashville, TN, USA",
       "start": "2027-10-26",
       "end": "2027-10-30",
       "dates_display": "October 26–30, 2027",
+      "paper_deadline": "TBD",
+      "poster_deadline": "TBD"
+    },
+    {
+      "name": "EMNLP 2027",
+      "url": "https://2027.emnlp.org/",
+      "location": "Barceló Maya Riviera, Riviera Maya, Mexico",
+      "start": "2027-11-02",
+      "end": "2027-11-07",
+      "dates_display": "November 2 - 7, 2027",
+      "paper_deadline": "April 5, 2027 (ARR submission)",
+      "poster_deadline": "TBD"
+    },
+    {
+      "name": "Genome Informatics 2027",
+      "url": "https://meetings.cshl.edu/meetings.aspx?meet=INFO",
+      "location": "Cold Spring Harbor Laboratory, New York, USA",
+      "start": "2027-11-03",
+      "end": "2027-11-06",
+      "dates_display": "November 3 - 6, 2027",
+      "paper_deadline": "August 13, 2027 (abstracts)",
+      "poster_deadline": "August 13, 2027 (abstracts)"
+    },
+    {
+      "name": "IEEE VIS 2027",
+      "url": "https://ieeevis.org/year/2027/welcome/",
+      "location": "Chicago, Illinois, USA",
+      "start": "2027-11-07",
+      "end": "2027-11-12",
+      "dates_display": "November 7 - 12, 2027",
       "paper_deadline": "TBD",
       "poster_deadline": "TBD"
     }

@@ -159,16 +159,20 @@ already in the file up to date:
 
 - **Computational biology / bioinformatics:** RECOMB (+ RECOMB-seq and other
   satellites), ISMB, ECCB, ISMB/ECCB, GLBIO, WABI, ACM-BCB, IEEE BIBM, APBC
-  (Asia Pacific Bioinformatics Conference), BICOB, PSB, ISCB events
+  (Asia Pacific Bioinformatics Conference) and its apparent successor APBJC
+  (Asia & Pacific Bioinformatics Joint Congress), InCoB / ISCB-APAC, BICOB, PSB,
+  ISCB events, Genome Informatics (CSHL and Wellcome Connecting Science, which
+  alternate), CSHL Biological Data Science
 - **Algorithms:** SEA (Symposium on Experimental Algorithms), WABI, ALGO
 - **Genomics / genetics:** PAG (Plant & Animal Genome), ASHG, Network Biology
   (CSHL), Quest for Orthologs, Genetic Recombination & Genome Rearrangements
 - **Transposable elements / mobile DNA:** FASEB Mobile DNA, Keystone Mobile DNA,
-  ICTE (transposable elements)
+  ICTE (transposable elements), CSHL Transposable Elements
 - **Protein / structure / biophysics:** Protein Society Annual Symposium,
   BPS (Biophysical Society Annual Meeting)
 - **Machine learning:** NeurIPS, ICML, ICLR, MLCB (ML in Computational
   Biology), COSYNE, EMNLP, KR (Knowledge Representation)
+- **Visualization:** IEEE VIS
 - **Funding / program meetings:** DOE BER Annual PI Meeting, GSP & ECR PI
   Meeting
 
