@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "note": "Fields: name, url, location, start/end are ISO dates used for sorting and pruning; dates_display is the human-readable range. paper_deadline and poster_deadline are free text (a date, 'TBD', or 'passed').",
   "conferences": [
     {
@@ -221,6 +221,16 @@
       "dates_display": "November 2 - 7, 2027",
       "paper_deadline": "April 5, 2027 (ARR submission)",
       "poster_deadline": "TBD"
+    },
+    {
+      "name": "EMBL The Mobile Genome 2027",
+      "url": "https://www.embl.org/about/info/course-and-conference-office/events/mge27-01/",
+      "location": "EMBL Heidelberg, Germany (and virtual)",
+      "start": "2027-11-02",
+      "end": "2027-11-05",
+      "dates_display": "November 2–5, 2027",
+      "paper_deadline": "N/A",
+      "poster_deadline": "July 27, 2027 (abstracts)"
     },
     {
       "name": "Genome Informatics 2027",
